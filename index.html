@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Образование Хивинского ханства</title>
+  <link rel="shortcut icon" href="img/ico.png" type="images/png">
+  <style>
+    :root{
+      --bg:#0f1b2b;
+      --card:#13243a;
+      --text:#eaf0f8;
+      --muted:#b7c3d6;
+      --gold:#d4af37;
+      --shadow:0 8px 22px rgba(0,0,0,.35);
+      --line: rgba(212,175,55,.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin:0; padding:0;
+      background:url('./img/BG.png') no-repeat center/cover fixed;
+      background-color:var(--bg);
+      color:var(--text);
+    }
+    header{
+      background-color:var(--bg);
+      color:#fff;
+      padding:20px; text-align:center; margin-bottom:20px;
+      border-bottom:1px solid var(--line);
+    }
+    header img{ width:65px; margin-right:10px; vertical-align:middle; }
+    header h1{ display:inline-block; font-size:24px; margin:0; }
+
+    .container{
+      padding:20px; max-width:900px; margin:0 auto;
+      background:var(--card); border-radius:10px; box-shadow:var(--shadow);
+      animation:slideIn 1s ease-in-out;
+      border:1px solid rgba(255,255,255,.06);
+      backdrop-filter: blur(6px);
+    }
+    p{ font-size:18px; color:var(--text); line-height:1.45; }
+    h2{ color:#fff; margin-top:20px; font-size:25px; position:relative; }
+    h2::after{
+      content:""; display:block; height:3px; width:96px; margin-top:8px;
+      background:linear-gradient(90deg, transparent, var(--gold), transparent);
+      border-radius:999px;
+    }
+
+    .image-container{ text-align:center; margin:18px 0; }
+    .image-container img{
+      max-width:100%; height:auto; border-radius:10px;
+      transition:transform .3s ease, box-shadow .3s ease;
+      box-shadow:0 6px 16px rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .image-container img:hover{ transform:scale(1.04); box-shadow:0 14px 28px rgba(0,0,0,.45); }
+    .caption{ margin-top:10px; font-size:14px; color:var(--muted); }
+
+    .fade-in{ animation:fadeIn 1.6s ease-in-out; }
+    @keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+    @keyframes slideIn{ from{ transform:translateY(50px); opacity:0 } to{ transform:translateY(0); opacity:1 } }
+
+    /* ===== Важные слова (hover/тап) ===== */
+    .mark{
+      position:relative;
+      display:inline;
+      padding:0 .2em;
+      border-radius:8px;
+      cursor:help;
+      background:rgba(212,175,55,.08);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.22);
+      transition:filter .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+    .mark:hover{
+      filter:brightness(1.08);
+      background:rgba(212,175,55,.12);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.35);
+    }
+
+    .term-popover{
+      position:fixed;
+      z-index:9999;
+      width:min(460px, calc(100vw - 28px));
+      background:rgba(10,18,30,.92);
+      border:1px solid rgba(212,175,55,.45);
+      box-shadow:0 18px 50px rgba(0,0,0,.55);
+      border-radius:12px;
+      padding:12px 12px 10px;
+      backdrop-filter: blur(10px);
+      display:none;
+      transform: translateY(6px);
+      opacity:0;
+      transition:opacity .14s ease, transform .14s ease;
+    }
+    .term-popover.show{ display:block; opacity:1; transform: translateY(0); }
+    .term-popover .t-title{
+      font-weight:800; color:#fff; font-size:15px; margin:0 0 6px 0;
+      letter-spacing:.2px; display:flex; align-items:center; gap:8px;
+    }
+    .term-popover .t-badge{
+      font-size:12px; color:var(--gold);
+      border:1px solid rgba(212,175,55,.35);
+      padding:2px 8px; border-radius:999px;
+      background:rgba(212,175,55,.08); white-space:nowrap;
+    }
+    .term-popover .t-desc{ margin:0; font-size:14px; line-height:1.35; color:rgba(234,240,248,.92); }
+    .term-popover .t-hint{
+      margin-top:8px; font-size:12px; color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08); padding-top:8px;
+    }
+
+    /* ===== Компактные карточки ===== */
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+      margin-top:14px;
+    }
+    .mini{
+      background:rgba(15,27,43,.35);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:12px;
+      box-shadow:0 10px 22px rgba(0,0,0,.22);
+    }
+    .mini .k{ font-size:12px; color:rgba(183,195,214,.92); text-transform:uppercase; letter-spacing:.7px; }
+    .mini .v{ margin-top:6px; font-size:14px; line-height:1.35; color:rgba(234,240,248,.95); }
+    .mini .v strong{ color:#fff; }
+
+    /* ===== Мини-таймлайн ===== */
+    .mini-timeline{
+      margin-top:16px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:14px;
+      background:rgba(15,27,43,.35);
+      box-shadow:0 10px 26px rgba(0,0,0,.25);
+    }
+    .mini-timeline .tl-row{
+      display:grid;
+      grid-template-columns: 100px 14px 1fr;
+      gap:12px;
+      align-items:start;
+      padding:8px 0;
+    }
+    .mini-timeline .tl-row + .tl-row{ border-top:1px solid rgba(255,255,255,.06); }
+    .mini-timeline .tl-year{ font-weight:800; color:#fff; font-size:14px; letter-spacing:.3px; opacity:.95; }
+    .mini-timeline .tl-dot{
+      width:10px; height:10px; border-radius:999px;
+      margin-top:3px; background:var(--gold);
+      box-shadow:0 0 0 4px rgba(212,175,55,.14);
+    }
+    .mini-timeline .tl-text{ color:rgba(234,240,248,.92); font-size:14px; line-height:1.35; }
+    .mini-timeline .tl-text strong{ color:#fff; }
+    .mini-timeline .tl-note{
+      margin-top:10px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:10px;
+    }
+
+    /* ===== Термины ===== */
+    .terms{
+      margin-top:14px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:14px;
+      background:rgba(15,27,43,.35);
+      box-shadow:0 10px 26px rgba(0,0,0,.22);
+    }
+    .terms ul{ margin:10px 0 0 0; padding-left:18px; }
+    .terms li{ margin:8px 0; color:rgba(234,240,248,.92); }
+    .terms b{ color:#fff; }
+
+    footer{
+      padding:14px;
+      background-color:var(--bg);
+      color:#fff;
+      margin-top:20px;
+      border-top:1px solid var(--line);
+    }
+    .footer-inner{
+      max-width:900px;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+    }
+    .footer-text{
+      text-align:center;
+      font-size:14px;
+      color:rgba(234,240,248,.92);
+    }
+
+    @media (max-width: 920px){ .cards{ grid-template-columns: 1fr; } }
+    @media (max-width: 740px){
+      p{ font-size:17px; }
+      .mini-timeline .tl-row{ grid-template-columns: 92px 14px 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="./img/LOGO.png" alt="Логотип" title="Логотип">
+    <h1>3.11 Образование Хивинского ханства и социально-экономическая жизнь в период Кунгратов</h1>
+  </header>
+
+  <div class="container">
+
+    <section>
+      <h2>Ключевая идея</h2>
+      <p>
+        Хивинское ханство оформилось как отдельное государство в начале XVI века,
+        когда после завоеваний и смены власти в Хорезме началось правление династии
+        <span class="mark" data-title="Арабшахиды">Арабшахидов</span>, а позже (с конца XVIII века)
+        официально укрепилась власть <span class="mark" data-title="Кунграты">Кунгратов</span>.
+      </p>
+
+      <div class="cards">
+        <div class="mini">
+          <div class="k">Государство</div>
+          <div class="v"><strong>Хорезм</strong> — перекрёсток путей Восток/Юг ↔ Север.</div>
+        </div>
+        <div class="mini">
+          <div class="k">Опора экономики</div>
+          <div class="v"><strong>Ирригация</strong> + земледелие + ремёсла и торговля.</div>
+        </div>
+        <div class="mini">
+          <div class="k">Образование</div>
+          <div class="v"><strong>Школы</strong> (махалля) и <strong>медресе</strong> (высшая ступень).</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Приход к власти и образование ханства</h2>
+      <p>
+        В 1505 году <span class="mark" data-title="1505: Ургенч">Мухаммад Шейбани-хан</span> прекратил правление Темуридов
+        в Хорезме, захватив Ургенч. В 1510 году Хорезм был завоёван Сефевидами.
+      </p>
+      <p>
+        В 1511 году началось народное восстание против Сефевидов, которое возглавил
+        <span class="mark" data-title="Шейх Умар">шейх Умар</span> из города Вазир. Повстанцы нанесли поражение
+        иранским наместникам в Вазире, Ургенче, Хиве и Хазараспе, после чего на престол
+        пригласили <span class="mark" data-title="Эльбарс-хан">Эльбарс-хана</span>.
+        Так началось правление династии Арабшахидов (1511–1770), и оформилось Хивинское ханство.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K1.png" alt="Хорезм и начало ханства" title="Образование Хивинского ханства">
+        <div class="caption">Начало XVI века: борьба за власть и оформление Хивинского ханства</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Географическое положение Хорезма</h2>
+      <p>
+        Хорезм занимал земли низовья Амударьи и часть Арало-Каспийской низменности,
+        восток плато Устюрт, север Каракума; в некоторые периоды территория расширялась
+        в сторону Хорасана и до районов от Кызылкума к впадению Сырдарьи.
+      </p>
+      <p>
+        Песчаная пустыня делила ханство на две части:
+        <span class="mark" data-title="Сув-буи">Сув-буи</span> (земли, орошаемые Амударьёй) и
+        <span class="mark" data-title="Тог-буи">Тог-буи</span> (предгорья Копетдага).
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K2.png" alt="Карта и пути" title="Перекрёсток караванных путей">
+        <div class="caption">Перекрёсток путей: Восток/Юг ↔ Север</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Население</h2>
+      <p>
+        Основу населения составляли потомки древних оседлых народов. В XVI–XVII вв.
+        кочевые племена из Дашти Кипчака массово переселялись в Туран и Хорезмский оазис,
+        со временем ассимилируясь с местными земледельцами.
+      </p>
+      <p>
+        На северо-восточных границах у дельты Амударьи проживали каракалпаки (часть — местные,
+        часть переселилась из нижнего течения Сырдарьи в XVIII веке). Значительная доля туркменов
+        жила у Каспия, а с XVI века из-за истощения пастбищ переселялась на восток — в земледельческие районы.
+      </p>
+    </section>
+
+    <section>
+      <h2>Сельское хозяйство и животноводство</h2>
+      <p>
+        Южный Хорезм отличался тем, что сельское хозяйство было практически полностью основано на
+        <span class="mark" data-title="Искусственное орошение">искусственном орошении</span>.
+        Низкая плодородность почв требовала особых методов обработки: поля вспахивали вдоль и поперёк
+        многократно (иногда до 20 раз). Применялась практика <span class="mark" data-title="Севооборот">севооборота</span>.
+      </p>
+      <p>
+        Главную роль играли зерновые культуры. Хорезмские дыни и фрукты славились далеко за пределами региона:
+        сушёные ломтики дынь продавались даже в Индии и отдалённых городах Китая, а сорта использовались
+        для улучшения плодов в других странах.
+      </p>
+      <p>
+        В аграрном хозяйстве большое значение имело скотоводство: для обработки земли использовали лошадей,
+        быков, верблюдов; разводили породистых овец. Хорезм был известен туркменскими (верховая езда) и
+        казахскими (рабочая сила) лошадьми.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K3.png" alt="Орошение и земледелие" title="Ирригация и земледелие">
+        <div class="caption">Экономика южного Хорезма: ирригация → поля → урожай</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Землевладение</h2>
+      <p>
+        Формально земли считались ханской (государственной) собственностью, но существовали разные формы владения:
+        <span class="mark" data-title="Госземли">государственные</span>, <span class="mark" data-title="Частные земли">частные</span>
+        и <span class="mark" data-title="Вакф">вакфные</span> земли.
+      </p>
+      <p>
+        Государственные земли пополнялись за счёт освоения заповедных и неиспользуемых участков
+        (в источниках упоминаются «пустые/заброшенные земли»), а также по праву наследования и конфискаций.
+        Правитель сдавал земли в аренду (за налоги и повинности).
+      </p>
+      <p>
+        Политическая нестабильность XVI–XVIII вв. приводила к упадку сельского хозяйства. Во второй половине XVIII века
+        (после укрепления власти Кунгратов и конфискации имущества оппозиции) земельный фонд государства расширился,
+        а ирригационные работы увеличили площадь освоенных земель.
+      </p>
+    </section>
+
+    <section>
+      <h2>Ремесленничество и торговля</h2>
+      <p>
+        Ремесло было многопрофильным и учитывало природно-климатические условия региона.
+        Из-за большой роли лошадей активно развивалось изготовление и украшение конского снаряжения
+        (сёдла, уздечки). Торговля и <span class="mark" data-title="Судоходство">судоходство по Амударье</span>
+        поддерживали развитие <span class="mark" data-title="Судостроение">судостроения</span>.
+      </p>
+      <p>
+        Ирригационное земледелие способствовало распространению изготовления
+        <span class="mark" data-title="Чигир">чигиров</span> (водяных колёс). В Хорезме процветало ткачество:
+        спрос на шёлковые и хлопковые ткани был высок, развивались и войлочные изделия, головные уборы из каракуля,
+        ковроткачество.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K4.png" alt="Ремёсла и рынки" title="Ремесленничество и торговля">
+        <div class="caption">Ремесло ↔ торговля: производство работало на внутренний и внешний рынок</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Культурная жизнь и образование</h2>
+      <p>
+        Образование в Хорезме (как и в других регионах Турана) имело две ступени:
+        начальную — <span class="mark" data-title="Школы">школы</span>, и высшую — <span class="mark" data-title="Медресе">медресе</span>.
+        Школы существовали почти в каждой <span class="mark" data-title="Махалля">махалле</span> крупных городов.
+        Дети обычно начинали учиться с 6 лет (иногда с 5) и продолжали до 15–16 лет; школы находились под опекой
+        махаллинских мечетей. Встречались и специальные классы для девочек.
+      </p>
+      <p>
+        Медресе строили представители правящей династии и крупные чиновники. Большинство действовало в Хиве,
+        также медресе были в Ургенче, Шахабаде, Шавате, Хазараспе. Развивались книгоиздательство,
+        каллиграфия и музыкальное искусство.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K5.png" alt="Школы и медресе" title="Образование в ханстве">
+        <div class="caption">Две ступени образования: школа → медресе</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Политическая динамика: от Арабшахидов к Кунгратам</h2>
+      <p>
+        После смерти Эльбарс-хана борьба за власть среди Арабшахидов усилилась.
+        Были попытки Бухары вновь подчинить Хорезм, но успех был нестабильным.
+        В 1575 году при Абдулла-хане II захватывается Ургенч, а к 1593 году — весь Хорезм;
+        после смерти Абдулла-хана II (1598) Арабшахиды возвращаются к власти.
+      </p>
+      <p>
+        В 1739–1740 гг. ситуация осложнилась нападением Надир-шаха; затем наступил период частой смены марионеточных ханов.
+        На фоне этой нестабильности глава племени кунгратов <span class="mark" data-title="Мухаммад Амин инак">Мухаммад Амин инак</span>
+        (с 1762 года — <span class="mark" data-title="Аталык">аталык</span>) победил соперников, и в 1770 году
+        официально началось правление династии Кунгратов.
+      </p>
+    </section>
+
+    <section>
+      <h2>Управление государством</h2>
+      <p>
+        Система управления Арабшахидов сочетала кочевые степные порядки и местные оседлые традиции.
+        Верховная власть переходила к старшему в роду Чингизидов (не всегда от отца к сыну).
+        В руках хана концентрировались административная, законодательная и судебная власть.
+      </p>
+      <p>
+        При первых Кунгратах действовал Высший совет, обсуждавший вопросы общегосударственного значения,
+        включая возведение правителя на престол. Наследник назначался при жизни правителя.
+        Наследник трона назывался <span class="mark" data-title="Колхон">колхон</span>,
+        члены ханской семьи — <span class="mark" data-title="Шахзаде">шахзаде</span>.
+        Родственники получали во владение города и области — со сменой правителя менялись и права владения.
+      </p>
+      <p>
+        Для участия племён в общегосударственном управлении при Абулгази-хане население Хорезма
+        разделили на четыре основные группы (племени): уйгур-найманскую, кият-кунгратскую, нукус-мангытскую,
+        кангли-кипчакскую.
+      </p>
+    </section>
+
+    <section>
+      <h2>Мини-таймлайн</h2>
+      <div class="mini-timeline" aria-label="Мини-таймлайн темы §17">
+        <div class="tl-row">
+          <div class="tl-year">1505</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Шейбани-хан</strong> прекращает власть Темуридов в Хорезме (захват Ургенча).</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1510</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Сефевиды</strong> завоёвывают Хорезм.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1511</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Восстание</strong> против Сефевидов → приглашение <strong>Эльбарс-хана</strong> → начало <strong>Арабшахидов</strong>.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1511–1770</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Арабшахиды</strong> правят Хорезмом (периоды стабильности/кризисов).</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1739–1740</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text">Нападение <strong>Надир-шаха</strong> → усиление нестабильности.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1770</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Кунграты</strong> официально берут власть.</div>
+        </div>
+        <div class="tl-note">
+          Итог: государственность формируется через смену династий; экономика держится на ирригации, ремёслах и торговле.
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Термины</h2>
+      <div class="terms">
+        <ul>
+          <li><b>Арабшахиды</b> — династия, правившая Хорезмом в 1511–1770 гг. (происхождение связано с родом Араб-шаха; родословная восходит к Шейбану).</li>
+          <li><b>Кунграты</b> — династия/племенная сила, официально закрепившая власть в Хорезме с 1770 года.</li>
+          <li><b>Сув-буи</b> — земли, орошаемые Амударьёй.</li>
+          <li><b>Тог-буи</b> — предгорные районы у Копетдага.</li>
+          <li><b>Вакф</b> — имущество/земля, закреплённые на постоянное содержание религиозных и общественных учреждений.</li>
+          <li><b>Чигир</b> — водяное колесо (часть ирригационной техники).</li>
+          <li><b>Махалля</b> — городской квартал/общинная единица.</li>
+          <li><b>Наиб</b> — наместник правителя.</li>
+          <li><b>Аталык</b> — высокая должность (покровитель/воспитатель наследника, часто сильный политический игрок).</li>
+          <li><b>Колхон</b> — название наследника трона (преемника).</li>
+          <li><b>Шахзаде</b> — представители ханской семьи (султаны).</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="term-popover" id="termPopover" role="dialog" aria-hidden="true">
+    <div class="t-title">
+      <span id="tpTitle">Термин</span>
+      <span class="t-badge" id="tpBadge">Понимание</span>
+    </div>
+    <p class="t-desc" id="tpDesc"></p>
+    <div class="t-hint" id="tpHint">Наведи на выделенное: подсказка. На телефоне: тап. Esc — закрыть.</div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-text">
+        &copy; 2026 Leader IT — Образование Хивинского ханства и социально-экономическая жизнь в период Кунгратов
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const pop = document.getElementById('termPopover');
+      const tpTitle = document.getElementById('tpTitle');
+      const tpDesc  = document.getElementById('tpDesc');
+      const tpBadge = document.getElementById('tpBadge');
+
+      const DESC_MAP = {
+        "Арабшахиды": "Династия Хорезма (1511–1770). Началась после восстания 1511 года и приглашения Эльбарс-хана на престол.",
+        "Кунграты": "Политическая сила/династия, закрепившая власть в Хорезме с 1770 года (после периода нестабильности).",
+        "1505: Ургенч": "Мухаммад Шейбани-хан захватил Ургенч и прекратил власть Темуридов в Хорезме.",
+        "Шейх Умар": "Лидер восстания 1511 года против Сефевидов, связанный с городом Вазир на Устюртском плато.",
+        "Эльбарс-хан": "Приглашён на престол Хорезма после восстания; изгнал иранцев из ключевых городов и укрепил границы ханства.",
+        "Сув-буи": "Земли вдоль Амударьи и её орошаемых участков — сельскохозяйственная база ханства.",
+        "Тог-буи": "Предгорные районы (Копетдаг) — отличались условиями жизни и хозяйства.",
+        "Искусственное орошение": "Ключ к экономике южного Хорезма: каналы, водоподъёмные устройства, поливные поля.",
+        "Севооборот": "Чередование культур на одном поле по последовательности для поддержания урожайности.",
+        "Вакф": "Имущество и земли, переданные на содержание мечетей, школ, медресе и других общественных объектов.",
+        "Чигир": "Водяное колесо (ирригационная техника): поднимает воду и распределяет её по полям.",
+        "Судоходство": "Перевозки по Амударье поддерживали торговлю и стимулировали судостроение.",
+        "Судостроение": "Строительство лодок и кораблей для торговли и переправ через Амударью.",
+        "Школы": "Начальная ступень образования, обычно при мечетях махалли; обучение с 5–6 до 15–16 лет.",
+        "Медресе": "Высшая ступень образования; в Хорезме много медресе действовало в Хиве и других городах.",
+        "Махалля": "Квартал/община в городе; вокруг мечети строилась социальная и образовательная жизнь.",
+        "Мухаммад Амин инак": "Глава племени кунгратов; с 1762 года аталык; в 1770 году закрепил власть кунгратов.",
+        "Аталык": "Высокий статус при дворе (часто фактический руководитель политики), покровитель/воспитатель наследника.",
+        "Колхон": "Название наследника трона (преемника) в системе ханства.",
+        "Шахзаде": "Члены ханской семьи (султаны), которым могли передавать во владение города и области."
+      };
+
+      let hideTimer = null;
+      let lockedByTap = false;
+
+      function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+
+      function placePopoverNear(el){
+        const r = el.getBoundingClientRect();
+        const pad = 10;
+        const desiredX = r.left + Math.min(r.width, 150) + 10;
+        const desiredY = r.top + r.height + 10;
+        pop.style.left = clamp(desiredX, pad, window.innerWidth - pop.offsetWidth - pad) + 'px';
+        pop.style.top  = clamp(desiredY, pad, window.innerHeight - pop.offsetHeight - pad) + 'px';
+      }
+
+      function showFor(el){
+        if (!el) return;
+        const title = el.getAttribute('data-title') || "Термин";
+        tpTitle.textContent = title;
+        tpBadge.textContent = "Понимание";
+        tpDesc.textContent  = DESC_MAP[title] || "Подсказка: это ключевое слово темы. Добавь определение в словарь подсказок (DESC_MAP), если нужно точнее.";
+        pop.style.display = 'block';
+        placePopoverNear(el);
+        pop.classList.add('show');
+        pop.setAttribute('aria-hidden', 'false');
+      }
+
+      function hide(){
+        pop.classList.remove('show');
+        pop.setAttribute('aria-hidden', 'true');
+        setTimeout(() => {
+          if (!pop.classList.contains('show')) pop.style.display = 'none';
+        }, 140);
+      }
+
+      function scheduleHide(){
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          if (!lockedByTap) hide();
+        }, 120);
+      }
+
+      document.querySelectorAll('.mark').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          lockedByTap = false;
+          clearTimeout(hideTimer);
+          showFor(el);
+        });
+        el.addEventListener('mouseleave', () => scheduleHide());
+      });
+
+      pop.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+      pop.addEventListener('mouseleave', () => scheduleHide());
+
+      document.addEventListener('touchstart', (e) => {
+        const t = e.target.closest && e.target.closest('.mark');
+        if (t){
+          if (pop.classList.contains('show')) {
+            lockedByTap = false;
+            hide();
+          } else {
+            lockedByTap = true;
+            showFor(t);
+          }
+        } else {
+          lockedByTap = false;
+          hide();
+        }
+      }, {passive:true});
+
+      window.addEventListener('scroll', () => { lockedByTap = false; hide(); }, {passive:true});
+      window.addEventListener('resize', () => { lockedByTap = false; hide(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape'){ lockedByTap = false; hide(); }
+      });
+    })();
+  </script>
+</body>
+</html>
